@@ -8,9 +8,9 @@ let panelRequest = 0;
 let panelLoadPath = null, prefetchTimer = null;
 let startupBusy = false, churchPeriods = [];
 let startupTimer, startupGroupStarted = 0, startupGroupIndex = 0, startupRendered = false, startupFinished = false;
-const startupPeriodDuration = 3000;
+const startupPeriodDuration = 4000;
 let arrivalScene = null, narrationAsked = false, autoNarration = false;
-const assetVersion = '20261011-allchurches1';
+const assetVersion = '20261018-ink1';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = window.matchMedia('(max-width: 720px)').matches;
 const panoramaPath = (scene) => scene.image;
@@ -48,13 +48,20 @@ function stepStartupTimeline() {
   $('startup-progress').value = fraction * 100;
   $('startup-marker').style.left = fraction * 100 + '%';
   const group = churchPeriods[startupGroupIndex];
+  $('startup-history').dataset.phase = !reducedMotion && startupGroupIndex < churchPeriods.length - 1 && elapsed >= startupPeriodDuration - 360 ? 'fading' : 'visible';
   if (group && $('startup-year').textContent !== group.label) {
     setText('startup-year',group.label);
+    if (!reducedMotion) $('startup-year').animate?.([
+      {opacity:0,filter:'blur(2px)'},
+      {opacity:.4,filter:'blur(.8px)',offset:.45},
+      {opacity:1,filter:'blur(0px)'}
+    ],{duration:1300,easing:'ease-out'});
     const list = $('startup-churches');
     list.replaceChildren();
-    for (const church of group.churches) {
+    for (const [index,church] of group.churches.entries()) {
       const item = document.createElement('li');
       item.textContent = church.church_name;
+      item.style.setProperty('--ink-delay',`${(index * 7 % 13) * 45}ms`);
       list.append(item);
     }
   }
