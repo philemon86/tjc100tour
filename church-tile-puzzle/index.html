@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f3eadb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>花磚方塊｜教會花磚手機遊戲</title>
+<style>
+:root{--ink:#374543;--deep:#224a4c;--sienna:#a95c44;--gold:#c4a36e;--cream:#faf6ef;--sand:#ebe0cd;--line:#d8c7b0;--muted:#8a857a;--shadow:rgba(56,57,43,.15)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:ui-rounded,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#203b3e;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #b66844;outline-offset:2px}
+button:disabled{opacity:.3;cursor:default}
+.app{position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100%,450px);height:100%;height:100dvh;min-height:0;margin:auto;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fffaf1 0,#f7efe1 57%,#eee2cf 100%);box-shadow:0 12px 65px #071f2045}
+.app:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#8e684820 .65px,transparent .7px);background-size:11px 11px;opacity:.25}
+.app-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(15px + env(safe-area-inset-top,0px)) 18px 11px;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{flex:0 0 auto;width:41px;height:41px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:4px;border:2px solid #d4a977;border-radius:12px;background:#fff8e8;box-shadow:0 3px 0 #cfb18b}
+.brand-mark i{display:block;border-radius:4px;background:#bf8e7d;box-shadow:inset 0 0 0 2px #f5dfcd}
+.brand-mark i:nth-child(2){background:#6b9f91}.brand-mark i:nth-child(3){background:#e1ba70}.brand-mark i:nth-child(4){background:#8399ba}
+.brand-name{font-size:22px;font-weight:950;line-height:1.15;letter-spacing:2.3px;color:#28504c;text-shadow:0 1px #fff}
+.brand-sub{font-size:9px;font-weight:800;letter-spacing:1.7px;color:#a17c60;margin-top:5px}
+.round-btn{width:39px;height:39px;display:grid;place-items:center;flex:0 0 auto;color:#4b625c;background:#fff7e8;border:1.5px solid #d9c6ac;border-radius:13px;box-shadow:0 3px 0 #e2d4c0;font-size:22px;font-weight:bold}
+.round-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e2d4c0}
+.score-row{display:grid;grid-template-columns:1.1fr 1fr 1.12fr;gap:7px;padding:2px 17px 0;flex:0 0 auto}
+.stat{position:relative;min-width:0;padding:9px 10px 8px;border-radius:13px;border:1.5px solid #ded0b9;background:#fffaf1;box-shadow:0 3px 0 #e4d5be,0 4px 10px #795c3410}
+.stat.primary{background:#2a5654;border-color:#2b5b56;box-shadow:0 3px 0 #204641;color:#fff9ed}
+.stat-caption{font-size:9px;letter-spacing:1.4px;font-weight:800;color:#978878}
+.stat.primary .stat-caption{color:#d5d9bd}
+.stat-value{font-size:21px;line-height:1.25;font-weight:950;letter-spacing:.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.primary .stat-value{color:#fff8dc}
+.stat-value small{font-size:10px;font-weight:800;letter-spacing:0;color:#a0886b}
+.stat.primary .stat-value small{color:#dfd4b6}
+.progress-track{height:4px;border-radius:9px;background:#e8dcc9;margin-top:4px;overflow:hidden}
+.progress-fill{height:100%;background:#bf8b6e;border-radius:9px;width:0%;transition:width .3s ease}
+.play-main{position:relative;display:flex;flex:1 1 auto;min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:10px 15px 8px}
+.overline{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;color:#9c8973;font-size:11px;font-weight:900;letter-spacing:1.2px}
+.overline:before,.overline:after{content:"";display:block;flex:1;max-width:85px;border-top:1px solid #d6c6ae}
+.overline b{color:#955e43;font-weight:900}
+.board-outer{position:relative;flex:0 0 auto;width:min(100%,400px,calc(100dvh - 304px));aspect-ratio:1;padding:10px;border:2px solid #bd9c71;border-radius:19px;background:linear-gradient(140deg,#f8e8cf,#e1caa7 45%,#f1dfc0);box-shadow:0 7px 0 #cbb18c,0 11px 20px #77552f28,inset 0 2px #fff8e8}
+.board-outer:before{content:"";position:absolute;inset:5px;border:1px solid #c4aa86;border-radius:12px;pointer-events:none}
+.board-grid{position:relative;z-index:1;display:grid;width:100%;height:100%;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:3px;overflow:hidden;border-radius:8px;background:#d0b896;padding:3px;box-shadow:inset 0 2px 5px #7c5f343c}
+.board-cell{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:5px;background:linear-gradient(145deg,#f3e7d0,#e9d7b9);box-shadow:inset 0 1px 3px #a4876040;transition:background .09s ease,filter .09s ease}
+.board-cell:not(.filled):before{content:"";position:absolute;inset:22%;border:1px solid #ceb9945c;border-radius:4px;transform:rotate(45deg)}
+.board-cell:not(.filled):after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;left:calc(50% - 1.5px);top:calc(50% - 1.5px);background:#ddcbae}
+.board-cell.filled{background:#f9f4e9}
+.board-cell.preview-ok{background:#9ec6ad!important;box-shadow:inset 0 0 0 2px #4b8970,inset 0 0 0 5px #c3ddc7!important}
+.board-cell.preview-bad{background:#e7a398!important;box-shadow:inset 0 0 0 2px #c86b67!important}
+.board-cell.filled.preview-bad .tile-face{filter:grayscale(.6);opacity:.6}
+.board-cell.clearing{animation:vanish .31s ease-out both;z-index:10}
+@keyframes vanish{0%{transform:scale(1);filter:brightness(1)}38%{transform:scale(1.17);filter:brightness(2)}100%{transform:scale(.05) rotate(8deg);opacity:0}}
+.tile-face{position:relative;width:100%;height:100%;overflow:hidden;border-radius:15%;background:var(--tb);border:1.5px solid var(--td);box-shadow:inset 1px 1px #fff6,inset -1px -1px #0002,0 1px 1px #3b2a2124;pointer-events:none;user-select:none}
+.tile-face img{display:block;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;pointer-events:none}
+/* Clear, warm-ivory nameplate: retain the original pixel-mosaic rim while
+   giving every church name a stable, high-contrast background. */
+.tile-label{position:absolute;inset:22% 6% 22%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;min-width:0;padding:1px 0;border:1px solid #6e594980;border-radius:3px;background:rgba(255,251,240,.96);box-shadow:0 1px 2px #32291f35;color:#263a38;text-align:center;font-family:ui-rounded,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:clamp(9px,calc(var(--u,38px) * .28),13px);font-weight:950;line-height:1.02;white-space:nowrap;letter-spacing:-.15px;text-shadow:none}
+.tile-label span{display:block;max-width:100%;white-space:nowrap}
+.tile-label span:last-child{font-size:.69em;line-height:1.03;letter-spacing:0}
+.tile-label.len-3{font-size:clamp(8px,calc(var(--u,38px) * .238),11px)}
+.tile-label.len-4{font-size:clamp(6.2px,calc(var(--u,38px) * .188),9px);letter-spacing:-.35px}
+.tile-label.len-5{font-size:clamp(5.8px,calc(var(--u,38px) * .158),8px);letter-spacing:-.45px}
+/* In the eight-column mobile board, make the proper place name the hero.
+   The universally repeated type label (教會/祈禱所/福音中心) remains in the album. */
+.board-grid .tile-label{--u:calc((min(100vw - 72px, 360px, 100dvh - 340px) - 30px) / 8);inset:27% 4% 27%;padding:0;background:rgba(255,250,238,.97);border-color:#4f4b4070;border-radius:3px;font-size:clamp(9px,calc(var(--u,38px) * .335),14px);letter-spacing:-.2px}
+.board-grid .tile-label span:last-child{display:none}
+.board-grid .tile-label.len-3{font-size:clamp(7.6px,calc(var(--u,38px) * .255),11px);letter-spacing:-.2px}
+.board-grid .tile-label.len-4{font-size:clamp(6.2px,calc(var(--u,38px) * .19),8.8px);letter-spacing:-.45px}
+.board-grid .tile-label.len-5{font-size:clamp(5.8px,calc(var(--u,38px) * .15),7.2px);letter-spacing:-.5px}
+/* Tiny preview blocks prioritise the place name over the suffix. */
+.shape-grid .tile-label{--u:var(--unit);inset:26% 2% 26%;padding:0;border-width:.7px}
+.shape-grid .tile-label span:last-child{display:none}
+.shape-grid .tile-label.len-3{font-size:clamp(5px,calc(var(--u,22px) * .24),8px)}
+.shape-grid .tile-label.len-4,.shape-grid .tile-label.len-5{font-size:clamp(4.2px,calc(var(--u,22px) * .185),6.5px)}
+.float-message{pointer-events:none;position:absolute;z-index:11;left:50%;top:47%;transform:translate(-50%,-50%);border:2px solid #fff3d5;border-radius:14px;padding:8px 13px;background:#2e6762ed;box-shadow:0 5px 0 #1f4643a0;color:#fff7cc;font-size:22px;font-weight:950;letter-spacing:2px;white-space:nowrap;animation:scorepop .85s ease-out forwards}
+@keyframes scorepop{0%{opacity:0;transform:translate(-50%,-15%) scale(.6)}20%{opacity:1;transform:translate(-50%,-55%) scale(1.13)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-125%) scale(.92)}}
+.spark-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;background:var(--sp);left:var(--x);top:var(--y);animation:sparkfly .65s cubic-bezier(.1,.65,.4,1) forwards}
+@keyframes sparkfly{to{transform:translate(var(--vx),var(--vy)) rotate(310deg);opacity:0}}
+.board-note{display:flex;align-items:center;gap:7px;color:#9e8065;font-size:10px;font-weight:800;letter-spacing:.5px;text-align:center}
+.board-note b{color:#9d664e}
+.tray-panel{position:relative;flex:0 0 auto;padding:5px 17px 7px}
+.tray-heading{display:flex;justify-content:space-between;align-items:center;padding:0 4px 7px;color:#806b57;font-size:11px;font-weight:950;letter-spacing:.6px}
+.tray-heading .tray-hint{color:#ae9a83;font-size:10px;font-weight:700;letter-spacing:0}
+.tray-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+.piece-slot{position:relative;min-width:0;height:111px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;border:1.5px solid #ddcab0;background:linear-gradient(#fff9ec,#f9ecd9);box-shadow:0 4px 0 #e7d4b8;touch-action:none;user-select:none;cursor:grab;transition:border-color .12s,transform .12s,background .12s}
+.piece-slot.selected{background:#f3e6ce;border-color:#b87753;box-shadow:0 0 0 2px #e9bf91,0 4px 0 #e1c69e}
+.piece-slot.used{cursor:default;opacity:.32;background:#ece2d3}
+.piece-slot:active:not(.used){transform:translateY(1px)}
+.piece-region{display:flex;align-items:center;justify-content:center;gap:5px;font-size:9px;font-weight:900;color:#82715e;line-height:1}
+.piece-region .swatch{display:block;width:8px;height:8px;border-radius:3px;background:var(--sw);border:1px solid #fff;box-shadow:0 0 0 1px #b99c7c55}
+.shape-grid{display:grid;grid-template-columns:repeat(var(--cols),var(--unit));grid-template-rows:repeat(var(--rows),var(--unit));gap:var(--shape-gap,2px);width:max-content;height:max-content;pointer-events:none}
+.shape-cell{width:var(--unit);height:var(--unit);min-width:0;min-height:0}
+.shape-grid .tile-label{--u:var(--unit)}
+.piece-slot .shape-grid{--unit:var(--piece-unit,21px)}
+.piece-placeholder{font-size:25px;color:#a5b0a2;opacity:.65}
+.action-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px calc(10px + env(safe-area-inset-bottom,0px));flex:0 0 auto}
+.action-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-width:93px;height:39px;border:1.5px solid #d3bda2;border-radius:12px;background:#fffbf2;color:#725c49;font-size:12px;font-weight:900;box-shadow:0 3px 0 #e1d0b7}
+.action-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e1d0b7}
+.action-btn.strong{background:#2f5f5c;border-color:#2a5956;color:#fff7e3;box-shadow:0 3px 0 #244945}
+.action-btn .ic{font-size:18px;line-height:1}
+.combo-chip{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:900;color:#ad9075}
+.combo-chip.active{color:#b45f3f;font-size:14px}
+.toast{position:absolute;left:50%;bottom:170px;z-index:110;max-width:88%;padding:9px 16px;border-radius:50px;color:#fff9eb;background:#244a48e8;box-shadow:0 3px 10px #1a353347;font-size:12px;font-weight:850;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.drag-ghost{position:fixed;z-index:9999;pointer-events:none;opacity:.94;filter:drop-shadow(0 8px 6px #162c3840);will-change:left,top;transform:scale(1.04);transform-origin:center}
+.drag-ghost.bad{filter:grayscale(.6) drop-shadow(0 8px 6px #852e355c);opacity:.8}
+.drag-ghost .shape-grid{--shape-gap:3px}
+.drag-ghost .tile-face{border-width:2px}
+.overlay{position:absolute;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:#20332f9c;backdrop-filter:blur(5px)}
+.overlay[hidden]{display:none}
+.dialog{width:100%;max-width:386px;max-height:min(86%,730px);display:flex;flex-direction:column;border:2px solid #b7946b;border-radius:22px;background:#faf2e4;box-shadow:0 10px 0 #8e6e5240,0 20px 40px #172b3052;overflow:hidden}
+.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 17px 13px;border-bottom:1px solid #dac8ad}
+.dialog-title{font-size:19px;font-weight:950;letter-spacing:1px;color:#2e5650}
+.dialog-sub{font-size:11px;color:#8a765f;margin-top:4px}
+.close-btn{flex:0 0 auto;width:33px;height:33px;border:1px solid #dfcfb9;border-radius:10px;background:#fff9ed;color:#866c54;font-size:21px;line-height:1}
+.dialog-body{padding:15px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.filter-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:13px;padding-bottom:3px}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-chip{flex:0 0 auto;padding:6px 9px;border-radius:20px;border:1px solid #d5c3ad;background:#fffbf2;color:#887460;font-size:11px;font-weight:900}
+.filter-chip.on{background:#2d5c58;color:#fff6e2;border-color:#2d5c58}
+.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.album-item{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #e0ceb8;background:#fffaf0;border-radius:10px;padding:5px 3px;min-width:0}
+.album-item .tile-face{aspect-ratio:1;width:100%;max-width:68px;--u:60px}
+.album-item:not(.found) .tile-face{filter:grayscale(1);opacity:.4}
+.album-item-name{display:block;width:100%;font-size:9px;font-weight:850;color:#7b695b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.album-more{display:block;width:100%;margin:13px 0 1px;padding:12px;border:1px solid #d8c1a2;border-radius:10px;background:#fffaf0;color:#765b43;font-size:12px;font-weight:900}
+.detail{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.detail-large{width:165px;height:165px;--u:165px;filter:drop-shadow(0 6px 8px #8c68434a)}
+.detail-large .tile-label{inset:25% 10% 25%;padding:6px 0;border-width:1.5px;border-radius:8px;font-size:23px;letter-spacing:1px}
+.detail-large .tile-label.len-3{font-size:20px}
+.detail-large .tile-label.len-4,.detail-large .tile-label.len-5{font-size:16px}
+.detail-meta{width:100%;text-align:left;border:1px solid #e0cdb3;background:#fffaf0;border-radius:12px;padding:12px 14px;font-size:12px;color:#675b4d;line-height:1.8}
+.detail-meta strong{display:inline-block;min-width:60px;color:#9e866b}
+.dialog-footer{padding:0 15px 15px}
+.big-button{width:100%;height:47px;border-radius:12px;background:#2c5e58;color:#fff6e6;font-size:14px;font-weight:950;letter-spacing:1px;box-shadow:0 4px 0 #1f4742}
+.gameover{text-align:center;padding:23px 22px 22px}
+.gameover-icon{width:72px;height:72px;margin:0 auto 12px;border:3px solid #d9b680;border-radius:21px;display:grid;place-items:center;font-size:38px;background:#f4e0b6;box-shadow:0 4px 0 #d8c29f}
+.gameover h2{font-size:24px;color:#315b54;letter-spacing:2px;margin:0 0 8px}
+.gameover p{font-size:12px;color:#92765c;margin:0 0 20px}
+.final-score{display:flex;justify-content:center;gap:30px;margin-bottom:24px}
+.final-score span{display:block;font-size:10px;color:#9a826b;margin-bottom:3px}
+.final-score b{display:block;font-size:29px;font-weight:950;color:#9e634b}
+@media(max-width:360px){.app-header{padding-left:13px;padding-right:13px}.brand-name{font-size:19px}.brand-mark{width:36px;height:36px}.score-row{padding-left:12px;padding-right:12px;gap:5px}.stat{padding:7px 7px 6px}.stat-value{font-size:19px}.play-main{padding-left:12px;padding-right:12px;gap:7px}.board-outer{padding:8px}.tray-panel{padding-left:12px;padding-right:12px}.tray-row{gap:6px}.piece-slot{height:99px}.action-bar{padding-left:13px;padding-right:13px}}
+@media(max-height:700px){.app-header{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:6px}.brand-mark{width:35px;height:35px}.brand-name{font-size:19px}.brand-sub{font-size:8px;margin-top:3px}.round-btn{width:34px;height:34px}.stat{padding-top:5px;padding-bottom:5px}.stat-value{font-size:18px}.play-main{gap:5px;padding-top:5px;padding-bottom:4px}.board-outer{width:min(100%,400px,calc(100dvh - 275px));padding:8px}.tray-panel{padding-top:0;padding-bottom:4px}.tray-heading{padding-bottom:4px}.piece-slot{height:88px;gap:3px}.action-bar{padding-top:6px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}.action-btn{height:35px}.board-note{font-size:9px}}
+@media(max-height:570px){.overline{display:none}.board-note{display:none}.piece-slot{height:74px}.board-outer{width:min(100%,400px,calc(100dvh - 230px))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Keep round label outside the flex-shrinking board region. */
+.round-banner{flex:0 0 auto;margin:15px 16px 0;min-height:18px;position:relative;z-index:2}
+.play-main{justify-content:flex-start;padding-top:9px;gap:9px}
+@media(max-height:700px){.round-banner{margin-top:10px;min-height:16px}.play-main{padding-top:7px}}
+@media(max-height:570px){.round-banner{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="app-header">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><div class="brand-name">花磚方塊</div><div class="brand-sub">CHURCH TILE PUZZLE · 294</div></div>
+    </div>
+    <button class="round-btn" id="restartBtn" aria-label="重新開始" title="重新開始">↻</button>
+  </header>
+  <section class="score-row" aria-label="遊戲紀錄">
+    <div class="stat primary"><div class="stat-caption">本局得分</div><div class="stat-value" id="scoreValue">0000</div></div>
+    <div class="stat"><div class="stat-caption">最高紀錄</div><div class="stat-value" id="bestValue">0000</div></div>
+    <div class="stat"><div class="stat-caption">花磚圖鑑</div><div class="stat-value"><span id="foundValue">0</span><small> / 294</small></div><div class="progress-track"><div class="progress-fill" id="foundFill"></div></div></div>
+  </section>
+  <div class="overline round-banner">✦ <b id="roundValue">第 01 輪</b> ✦</div>
+  <main class="play-main">
+    <div class="board-outer" id="boardOuter" aria-label="8乘8方塊遊戲盤">
+      <div class="board-grid" id="boardGrid"></div>
+      <div class="spark-layer" id="sparkLayer"></div>
+    </div>
+    <div class="board-note">✦ <b>連成整行或整列</b>，就能消除花磚 ✦</div>
+  </main>
+  <section class="tray-panel" aria-label="待擺放花磚">
+    <div class="tray-heading"><span>◈ 待放花磚</span><span class="tray-hint" id="trayHint">拖曳放置 · 也能點選擺放</span></div>
+    <div class="tray-row" id="trayRow"></div>
+  </section>
+  <footer class="action-bar">
+    <button class="action-btn" id="undoBtn"><span class="ic">↶</span> 撤回</button>
+    <div class="combo-chip" id="comboValue">✧ 和諧排列 ✧</div>
+    <button class="action-btn strong" id="albumBtn"><span class="ic">▦</span> 花磚圖鑑</button>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="overlay" id="overlay" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+</div>
+<script>
+'use strict';
+const REGIONS = {
+      north:    { name: "暮霞粉",   area: "北區", h: 3,   s: 48, l: 68, accent: "#f2cf7e", accent2: "#8ab8a8" },
+      central:  { name: "暖陶杏",   area: "中區", h: 27,  s: 54, l: 68, accent: "#7ea89d", accent2: "#f5df9c" },
+      jiayun:   { name: "稻浪黃",   area: "雲嘉", h: 44,  s: 55, l: 65, accent: "#d97b6c", accent2: "#7aa68e" },
+      south:    { name: "森嶼綠",   area: "南區", h: 152, s: 32, l: 60, accent: "#f2cd7c", accent2: "#e09589" },
+      east:     { name: "太平洋藍", area: "宜花", h: 201, s: 44, l: 62, accent: "#f4d182", accent2: "#8bc7b8" },
+      taitung:  { name: "黑潮晴藍", area: "臺東", h: 226, s: 40, l: 64, accent: "#f0c888", accent2: "#e39ca6" },
+      mountain: { name: "檜木雲紫", area: "山區", h: 272, s: 32, l: 66, accent: "#ecd086", accent2: "#8dbdb2" }
+    };
+
+    // 30 個小區對應至七大臺灣山海色系
+    const AREA_TO_REGION = {
+      "基隆小區": "north", "臺北小區": "north", "大同小區": "north", "永和小區": "north",
+      "三重小區": "north", "板橋小區": "north", "桃園小區": "north", "新竹小區": "north",
+      "中苗小區": "central", "中投小區": "central", "彰員小區": "central", "彰濱小區": "central",
+      "第一小區": "jiayun", "第二小區": "jiayun", "第三小區": "jiayun", "第四小區": "jiayun",
+      "臺南小區": "south", "高屏小區": "south",
+      "宜蘭小區": "east", "花北小區": "east", "花中小區": "east", "花南小區": "east",
+      "長濱小區": "taitung", "成功小區": "taitung", "東河小區": "taitung", "臺東小區": "taitung", "鐵路小區": "taitung",
+      "復興小區": "mountain", "竹苗小區": "mountain", "南投小區": "mountain"
+    };
+
+    // 2. 文字語意分類
+    const CATEGORIES = {
+      nature:    { label: "山林水土", motifName: "層峰葉脈磚" },
+      virtue:    { label: "信仰美德", motifName: "星芒十字磚" },
+      direction: { label: "方位數字", motifName: "老屋窗花磚" },
+      heritage:  { label: "原民古地名", motifName: "菱形織紋磚" },
+      classic:   { label: "經典地名", motifName: "四瓣海棠磚" }
+    };
+
+    const HERITAGE_SET = new Set([
+      "克來寶","大俱來","太麻里","雪霧鬧","上巴陵","中巴陵","都蘭","達邦","樂野",
+      "里佳","那羅","錦屏","碧候","武塔","金岳","三棧","銅門","磯崎","靜浦",
+      "真柄","芝田","重安","金崙","裡冷","雙崎","達觀","古樓","茂林","烏來",
+      "松羅","金洋","加灣","霞雲","卡普","奎輝","尖石","桃山"
+    ]);
+    const RE_NATURE = /[山峰林岡嶺坪坡潭坑埔原崙崎頂溪湖灣澳港濱海沙洲橋田園花草竹松梅蘭桂楓泉樹石島]/;
+    const RE_VIRTUE = /[聖恩愛信義和平仁忠孝光榮福德美善安康新興昌隆永長豐盛清真慈吉瑞昇寶]/;
+    const RE_DIRECTION = /[東西南北中上下一二三四五六七八九十]/;
+
+    function parseTitle(rawName) {
+      if (rawName.endsWith("祈禱所")) {
+        return { line1: rawName.slice(0, -3), line2: "祈禱所", full: rawName };
+      }
+      if (rawName.endsWith("福音中心")) {
+        return { line1: rawName.slice(0, -4), line2: "福音中心", full: rawName };
+      }
+      if (rawName === "基督仁愛之家") {
+        return { line1: "基督", line2: "仁愛之家", full: rawName };
+      }
+      return { line1: rawName, line2: "教會", full: `${rawName}教會` };
+    }
+
+    function classifyName(baseName) {
+      if (HERITAGE_SET.has(baseName)) return "heritage";
+      if (RE_NATURE.test(baseName)) return "nature";
+      if (RE_VIRTUE.test(baseName)) return "virtue";
+      if (RE_DIRECTION.test(baseName)) return "direction";
+      return "classic";
+    }
+
+    const FRAME_NAMES  = ["奶油八角框", "復古圓拱框", "雙線海棠框", "深釉金邊框"];
+    const CORNER_NAMES = ["三色海棠角", "菱形花苞角", "捲草浪花角", "十字鑲金角", "古錢方印角", "斜紋織角"];
+
+    // 3. 24×24 多色像素花磚生成引擎
+    function generateRichTileSvg(params, colors) {
+      const g = Array.from({ length: 12 }, () => Array(12).fill(0));
+      const set = (x, y, v) => { if (x >= 0 && x < 12 && y >= 0 && y < 12) g[y][x] = v; };
+
+      for (let i = 0; i < 12; i++) {
+        set(i, 0, 1); set(0, i, 1);
+        set(i, 1, 2); set(1, i, 2);
+      }
+
+      if (params.cat === "nature") {
+        for (let i = 2; i < 12; i += 2) {
+          set(i, 2, 4); set(2, i, 4);
+          set(i + 1, 3, 5); set(3, i + 1, 5);
+        }
+        set(6, 3, 3); set(3, 6, 3); set(9, 2, 3); set(2, 9, 3);
+        set(8, 4, 2); set(4, 8, 2); set(10, 4, 4); set(4, 10, 4);
+      } else if (params.cat === "virtue") {
+        for (let i = 3; i < 12; i += 2) { set(i, 2, 3); set(2, i, 3); }
+        set(10, 2, 2); set(11, 2, 3); set(11, 3, 2); set(10, 3, 4); set(11, 4, 3);
+        set(2, 10, 2); set(2, 11, 3); set(3, 11, 2); set(3, 10, 4); set(4, 11, 3);
+        set(7, 3, 2); set(3, 7, 2);
+      } else if (params.cat === "direction") {
+        for (let i = 2; i < 12; i++) {
+          set(i, 2, i % 2 === 0 ? 1 : 3);
+          set(2, i, i % 2 === 0 ? 1 : 3);
+          if (i >= 4 && i % 2 === 0) { set(i, 4, 5); set(4, i, 5); }
+        }
+        set(6, 3, 2); set(3, 6, 2); set(10, 3, 4); set(3, 10, 4);
+      } else if (params.cat === "heritage") {
+        for (let i = 2; i < 12; i++) {
+          set(i, 2 + (i % 2), 3);
+          set(2 + (i % 2), i, 3);
+          set(i, 4 - (i % 2), 4);
+          set(4 - (i % 2), i, 4);
+        }
+        set(5, 2, 1); set(2, 5, 1); set(9, 3, 2); set(3, 9, 2);
+      } else {
+        set(6, 2, 3); set(7, 2, 2); set(8, 2, 3); set(7, 3, 4); set(7, 4, 2);
+        set(2, 6, 3); set(2, 7, 2); set(2, 8, 3); set(3, 7, 4); set(4, 7, 2);
+        set(10, 2, 4); set(11, 2, 3); set(11, 3, 2);
+        set(2, 10, 4); set(2, 11, 3); set(3, 11, 2);
+      }
+
+      const c = params.corner;
+      if (c === 0) {
+        set(1,1,3); set(2,1,3); set(1,2,3);
+        set(2,2,2); set(3,2,4); set(2,3,4); set(3,3,1);
+        set(4,2,2); set(2,4,2); set(4,3,3); set(3,4,3);
+      } else if (c === 1) {
+        set(1,1,1); set(2,2,3); set(3,1,4); set(1,3,4);
+        set(3,2,2); set(2,3,2); set(3,3,3); set(4,3,1); set(3,4,1); set(4,4,2);
+      } else if (c === 2) {
+        set(1,1,4); set(2,1,2); set(3,1,4); set(1,2,2); set(1,3,4);
+        set(2,2,3); set(3,2,1); set(2,3,1); set(4,1,3); set(1,4,3); set(4,2,4); set(2,4,4);
+      } else if (c === 3) {
+        set(2,1,3); set(1,2,3); set(2,2,2); set(3,2,3); set(2,3,3);
+        set(3,3,4); set(4,2,1); set(2,4,1); set(4,4,3);
+      } else if (c === 4) {
+        set(1,1,1); set(2,1,3); set(3,1,1); set(1,2,3); set(1,3,1);
+        set(2,2,2); set(3,2,3); set(2,3,3); set(3,3,1); set(4,3,2); set(3,4,2);
+      } else {
+        for (let k = 1; k <= 4; k++) { set(k, 5 - k, 3); }
+        set(1,1,2); set(2,2,4); set(1,2,1); set(2,1,1); set(3,3,2); set(4,4,4);
+      }
+
+      const f = params.frame;
+      const isDarkFrame = (f === 3);
+      const innerFill = isDarkFrame ? 1 : 2;
+      const borderCol = isDarkFrame ? 3 : 1;
+
+      for (let y = 5; y < 12; y++) {
+        for (let x = 5; x < 12; x++) {
+          const distCorner = (x - 5) + (y - 5);
+          if (f === 0 && distCorner < 2) continue;
+          if (f === 1 && distCorner < 3) continue;
+          if (f === 2 && x === 5 && y === 5) continue;
+
+          const isEdge =
+            x === 5 || y === 5 ||
+            (f === 0 && distCorner === 2) ||
+            (f === 1 && distCorner === 3) ||
+            (f === 2 && distCorner === 1);
+
+          set(x, y, isEdge ? borderCol : innerFill);
+        }
+      }
+
+      if (f === 0 || f === 2) set(6, 6, 3);
+      else if (f === 3) set(6, 6, 2);
+
+      const fp = 6 + (params.finger % 5);
+      set(fp, 4, (params.finger & 1) ? 3 : 4);
+      set(4, fp, (params.finger & 1) ? 3 : 4);
+
+      const paletteMap = {
+        0: colors.bg, 1: colors.deep, 2: colors.cream,
+        3: colors.accent, 4: colors.accent2, 5: colors.light
+      };
+
+      let rects = `<rect width="24" height="24" fill="${colors.bg}"/>`;
+      for (let y = 0; y < 12; y++) {
+        for (let x = 0; x < 12; x++) {
+          const v = g[y][x];
+          if (v === 0) continue;
+          const fill = paletteMap[v];
+          const mx = 23 - x, my = 23 - y;
+          rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`;
+          rects += `<rect x="${mx}" y="${y}" width="1" height="1" fill="${fill}"/>`;
+          rects += `<rect x="${x}" y="${my}" width="1" height="1" fill="${fill}"/>`;
+          rects += `<rect x="${mx}" y="${my}" width="1" height="1" fill="${fill}"/>`;
+        }
+      }
+      return `<svg class="tile-svg" viewBox="0 0 24 24" shape-rendering="crispEdges">${rects}</svg>`;
+    }
+
+    // 4. 全臺 294 處最新資料（[id, area, church_name, ym, address]）
+    const RAW_CHURCHES = [
+      [1,"基隆小區","基隆","1965-12","基隆市仁愛區忠三路99號2樓"],
+      [2,"基隆小區","汐止","1999-06","新北市汐止區大同路三段199號7F"],
+      [3,"基隆小區","八斗","1976-03","基隆市中正區砂子里和豐街9號"],
+      [4,"基隆小區","萬里","1993-12","新北市萬里區北基里大勇路18號"],
+      [5,"臺北小區","臺北","1936-03","臺北市中正區杭州南路一段29號"],
+      [6,"臺北小區","信義","2023-11","臺北市信義區莊敬路391巷11弄7號1樓及地下室"],
+      [7,"臺北小區","松山","1974-11","臺北市松山區南京東路五段308號2樓"],
+      [8,"臺北小區","內湖","1984-06","臺北市內湖區麗山街338巷32號1樓"],
+      [9,"臺北小區","南港","2001-02","臺北市南港區南港路一段101號"],
+      [10,"大同小區","大同","1961-10","臺北市士林區重慶北路四段34號"],
+      [11,"大同小區","雙連","1978-04","臺北市大同區涼州街1之20號"],
+      [12,"大同小區","北投","1970-07","臺北市北投區北投路二段13號13樓之1"],
+      [13,"大同小區","竹圍祈禱所","2015-01","新北市淡水區民權一街48號1樓"],
+      [14,"大同小區","淡水","1973-05","新北市淡水區新民街320號"],
+      [15,"大同小區","三芝祈禱所","2007-05","新北市三芝區中正路一段68號2樓"],
+      [16,"大同小區","石牌","1977-08","臺北市北投區致遠一路一段27號"],
+      [17,"大同小區","天母","2020-11","臺北市士林區天玉街25號1樓"],
+      [18,"永和小區","永和","1969-08","新北市永和區中山路一段69號2樓"],
+      [19,"永和小區","木柵","2003-01","臺北市文山區秀明路二段66號"],
+      [20,"永和小區","東園","1969-08","臺北市萬華區德昌街145號"],
+      [21,"永和小區","景美","1978-07","臺北市文山區景華街13巷15號"],
+      [22,"永和小區","安康","1997-11","新北市新店區玫瑰路12號1F"],
+      [23,"永和小區","烏來祈禱所","2009-01","新北市烏來區忠治里新烏路五段125號3樓"],
+      [24,"永和小區","南勢角","2000-01","新北市中和區忠孝街5巷26號1F"],
+      [25,"永和小區","中和","1981-07","新北市中和區連勝街42號"],
+      [26,"三重小區","三重","1956-01","新北市三重區福德南路38號地下1樓"],
+      [27,"三重小區","新莊","1978-07","新北市新莊區公園一路141號6F"],
+      [28,"三重小區","福營祈禱所","2018-07","新北市新莊區後港一路49巷2號"],
+      [29,"三重小區","二重","1973-10","新北市三重區新北大道1段76號"],
+      [30,"三重小區","蘆洲","1976-05","新北市蘆洲區光華路47號3樓"],
+      [31,"三重小區","分子尾","1978-04","新北市三重區溪尾街220號3F"],
+      [32,"三重小區","林口","2002-12","新北市林口區四維路128號"],
+      [33,"三重小區","新林","2025-07","桃園市龜山區文化三路81巷1號2樓"],
+      [34,"三重小區","五股","1991-05","新北市五股區工商路193號4F"],
+      [35,"三重小區","八里","2026-02","新北市八里區中山路一段268巷42號"],
+      [36,"板橋小區","山佳","1984-03","新北市樹林區中洲街29號"],
+      [37,"板橋小區","板橋","1974-12","新北市板橋區大觀路二段2號"],
+      [38,"板橋小區","新埔","1982-08","新北市板橋區光武街97號4樓"],
+      [39,"板橋小區","土城","1988-04","新北市土城區中正路74巷2弄5號"],
+      [40,"板橋小區","樹林","1978-07","新北市樹林區豐林街34號"],
+      [41,"板橋小區","後埔","1997-08","新北市板橋區光明街75號"],
+      [42,"板橋小區","鶯歌","1982-08","新北市鶯歌區文化路246號"],
+      [43,"板橋小區","三峽","2014-01","新北市三峽區民生街146巷8號1樓"],
+      [44,"桃園小區","桃園","1975-07","桃園市桃園區仁愛路21號"],
+      [45,"桃園小區","北桃園","2013-01","桃園市桃園區春日路964號"],
+      [46,"桃園小區","大園","2002-01","桃園市大園區文中街36號"],
+      [47,"桃園小區","中壢","1967-03","桃園市中壢區愛國路42號"],
+      [48,"桃園小區","楊梅祈禱所","2018-06","桃園市楊梅區瑞溪路一段333號"],
+      [49,"桃園小區","一聖","1987-04","桃園市中壢區環中東路二段674號"],
+      [50,"桃園小區","龍潭","2000-04","桃園市龍潭區中正里新龍路137巷11號"],
+      [51,"桃園小區","龜山","2008-05","桃園市龜山區茶專路180號"],
+      [52,"桃園小區","內壢","1981-11","桃園市中壢區榮民路48號4樓"],
+      [53,"桃園小區","湖口祈禱所","2022-01","新竹縣湖口鄉信義村成功路419之12號"],
+      [54,"桃園小區","南崁","1999-06","桃園市蘆竹區南工路一段南工巷11號"],
+      [55,"新竹小區","新竹","1930-09","新竹市北區光華二街81巷10弄73號"],
+      [56,"新竹小區","關西","2022-10","新竹縣關西鎮中山東路117號"],
+      [57,"新竹小區","竹東","1987-04","新竹縣竹東鎮北興路二段311號"],
+      [58,"新竹小區","橫山祈禱所","2024-06","新竹縣橫山鄉新興街79號"],
+      [59,"新竹小區","竹北","2022-09","新竹縣竹北市新泰路78巷11號"],
+      [60,"新竹小區","芎林祈禱所","2024-03","新竹縣芎林鄉文衡路222號"],
+      [61,"新竹小區","南寮","2002-03","新竹市北區海濱路55巷10號"],
+      [62,"新竹小區","關東橋","1988-10","新竹縣竹東鎮中興路四段1042巷9號"],
+      [63,"新竹小區","南新竹","2022-09","新竹市香山區大庄路45巷5號"],
+      [64,"臺北小區","馬祖福音中心","2007-03","連江縣南竿鄉介壽村1之8號1樓"],
+      [65,"中苗小區","苗栗","1975-07","苗栗縣苗栗市玉苗里14鄰至公路99巷西勢美北82號"],
+      [66,"中苗小區","卓蘭","1961-12","苗栗縣卓蘭鎮新厝里中山路110之1號"],
+      [67,"中苗小區","沙鹿","1982-07","臺中市沙鹿區光華路157號"],
+      [68,"中苗小區","大雅","2010-01","臺中市大雅區上楓里雅楓街177號"],
+      [69,"中苗小區","北臺中","1993-02","臺中市北屯區松竹路二段180號"],
+      [70,"中苗小區","西臺中","1979-07","臺中市西屯區太原路一段263號"],
+      [71,"中苗小區","永福","2004-01","臺中市西屯區福科路718號"],
+      [72,"中苗小區","自強","1991-01","臺中市大肚區遊園路二段74巷3弄17號"],
+      [73,"中苗小區","清水","1926-04","臺中市清水區鰲峰路85號"],
+      [74,"中苗小區","豐原","1974-12","臺中市豐原區安康路123號"],
+      [75,"中投小區","臺中","1926-10","臺中市中區公園路115號"],
+      [76,"中投小區","內新","1994-05","臺中市大里區日新路385號"],
+      [77,"中投小區","太平","1986-05","臺中市太平區大勇街83號"],
+      [78,"中投小區","南投","1986-05","南投縣南投市內興路81號"],
+      [79,"中投小區","黎明","2006-01","臺中市南屯區大墩四街460號"],
+      [80,"中投小區","埔里","1970-07","南投縣埔里鎮民族一街60號"],
+      [81,"中投小區","基督仁愛之家","1975-09","南投縣埔里鎮福興路146巷48號"],
+      [82,"中投小區","南臺中","1978-03","臺中市南區信義南街50號"],
+      [83,"中投小區","烏日祈禱所","2020-07","臺中市烏日區中華路111號"],
+      [84,"彰員小區","花壇","1991-07","彰化縣花壇鄉成功街36號"],
+      [85,"彰員小區","彰化","1959-05","彰化縣彰化市中山路二段892號"],
+      [86,"彰員小區","彰興","1984-09","彰化縣彰化市平和七街53號"],
+      [87,"彰員小區","員林","1976-05","彰化縣員林市惠明街288號"],
+      [88,"彰員小區","溪湖","1939-04","彰化縣溪湖鎮光平里東環路425號"],
+      [89,"彰員小區","二林","1929-05","彰化縣二林鎮大成路一段210號"],
+      [90,"彰員小區","白沙","1987-06","彰化縣花壇鄉白沙村彰員路三段337巷28弄40號"],
+      [91,"彰濱小區","鹿和","2011-01","彰化縣鹿港鎮溝乾里鹿和路三段483號"],
+      [92,"彰濱小區","伸港","1926-03","彰化縣伸港鄉中山路258號"],
+      [93,"彰濱小區","崙尾","1935-11","彰化縣鹿港鎮山崙里崙尾巷86之3號"],
+      [94,"彰濱小區","鹿港","1940-11","彰化縣鹿港鎮民權路201號"],
+      [95,"彰濱小區","草港","1965-09","彰化縣鹿港鎮山崙里山寮巷79之1號"],
+      [96,"彰濱小區","塭仔","1958-07","彰化縣線西鄉塭仔村塭仔路157號"],
+      [97,"彰濱小區","和美","1929-11","彰化縣和美鎮中正路146號"],
+      [98,"第一小區","豐榮","2012-10","雲林縣崙背鄉豐榮村豐榮227號"],
+      [99,"第一小區","土庫","1960-05","雲林縣土庫鎮新建路1之13號"],
+      [100,"第一小區","斗六","1990-01","雲林縣斗六市鎮北里南京路453號"],
+      [101,"第一小區","虎尾","1947-11","雲林縣虎尾鎮光復路571巷29號"],
+      [102,"第一小區","斗南","1976-07","雲林縣斗南鎮建國二路127號"],
+      [103,"第一小區","大林","1929-05","嘉義縣大林鎮中正路673號6樓"],
+      [104,"第一小區","大德","1967-12","雲林縣大埤鄉大德路159號"],
+      [105,"第一小區","梅山","1929-07","嘉義縣梅山鄉梅南村南榮街75號"],
+      [106,"第二小區","新港","1929-07","嘉義縣新港鄉中正路221號"],
+      [107,"第二小區","北港","1960-05","雲林縣北港鎮成功路89巷2號"],
+      [108,"第二小區","朴子","1951-06","嘉義縣朴子市山通路26之2號"],
+      [109,"第二小區","布袋祈禱所","1997-06","嘉義縣布袋鎮岑海里新北路161號"],
+      [110,"第二小區","六合","1938-01","嘉義縣六腳鄉六腳村3之2號"],
+      [111,"第二小區","四股","1961-03","嘉義縣東石鄉鰲鼓村四股32號"],
+      [112,"第二小區","椬梧","2008-04","雲林縣口湖鄉梧南村中南街180號"],
+      [113,"第三小區","民雄","1929-04","嘉義縣民雄鄉民權路40號"],
+      [114,"第三小區","三興","2020-03","嘉義縣民雄鄉三興村富農路113號"],
+      [115,"第三小區","北興","1970-07","嘉義市西區博愛路二段302號"],
+      [116,"第三小區","灣橋","1982-07","嘉義縣竹崎鄉灣橋村林森路580號"],
+      [117,"第三小區","嘉義","1931-01","嘉義市東區和平路138號"],
+      [118,"第三小區","嘉北","2024-08","嘉義市東區新生路683號"],
+      [119,"第三小區","內埔","1960-08","嘉義縣竹崎鄉內埔村盛市路22號"],
+      [120,"第三小區","西門","1980-08","嘉義市西區崇文街154號"],
+      [121,"第三小區","金門","2024-08","金門縣金城鎮金城新莊7巷15號"],
+      [122,"第三小區","南興","1984-07","嘉義縣水上鄉民生村和平街20號"],
+      [123,"第四小區","觸口","2017-04","嘉義縣番路鄉19鄰觸口村梅花三路70號"],
+      [124,"第四小區","新美","1954-12","嘉義縣阿里山鄉新美村3鄰25號"],
+      [125,"第四小區","新山","1954-12","嘉義縣阿里山鄉茶山村1鄰50號"],
+      [126,"第四小區","茶山","1973-12","嘉義縣阿里山鄉茶山村3鄰64號"],
+      [127,"第四小區","樂野","1956-08","嘉義縣阿里山鄉樂野村3鄰88之2號"],
+      [128,"第四小區","達邦","1965-12","嘉義縣阿里山鄉達邦村8鄰特富野225號"],
+      [129,"第四小區","里佳","1959-11","嘉義縣阿里山鄉里佳村1鄰4號"],
+      [130,"臺南小區","臺南","1927-04","臺南市中西區赤嵌里民族路二段82號"],
+      [131,"臺南小區","開元","1976-01","臺南市北區振興里長榮路四段100號"],
+      [132,"臺南小區","麻豆","1956-12","臺南市麻豆區東角里興中路198號"],
+      [133,"臺南小區","南門","1968-04","臺南市南區水交社路339號"],
+      [134,"臺南小區","東昇","1981-08","臺南市東區崇德一街16號"],
+      [135,"臺南小區","喜樹","2014-01","臺南市南區喜樹路45號之6"],
+      [136,"臺南小區","和順","2007-01","臺南市安南區淵東里海佃路四段140巷20號"],
+      [137,"臺南小區","新營","1970-03","臺南市新營區王公里大仁街16號"],
+      [138,"臺南小區","歸仁","1995-07","臺南市歸仁區大順街70巷20號"],
+      [139,"臺南小區","永康","1994-09","臺南市永康區永大路三段477號"],
+      [140,"臺南小區","馬公祈禱所","1977-01","澎湖縣馬公市中華路61號4樓"],
+      [141,"高屏小區","鳳山","1980-07","高雄市鳳山區北門里博愛路515號"],
+      [142,"高屏小區","莒光","1983-08","高雄市楠梓區宏榮里榮新街11號"],
+      [143,"高屏小區","杉林","2021-10","高雄市杉林區大愛里合心路33之1號"],
+      [144,"高屏小區","高雄","1948-12","高雄市前金區復元里中華三路69號"],
+      [145,"高屏小區","岡山","1975-11","高雄市岡山區岡山里成功路24巷32號"],
+      [146,"高屏小區","五甲","1982-06","高雄市鳳山區南成里明學路21號"],
+      [147,"高屏小區","迦美","2019-03","高雄市鳥松區大華里應安路303號"],
+      [148,"高屏小區","十全","1976-12","高雄市鼓山區大順一路611號"],
+      [149,"高屏小區","三多","1989-05","高雄市前鎮區竹中里英德街737巷2號"],
+      [150,"高屏小區","楠梓","1975-12","高雄市楠梓區東寧里旗楠路長安巷42號"],
+      [151,"高屏小區","前鎮","1975-04","高雄市前鎮區明正里南衙路88號"],
+      [152,"高屏小區","小港","1984-01","高雄市小港區漢威街96號"],
+      [153,"高屏小區","民生","1976-12","高雄市那瑪夏區達卡努瓦里4鄰大光巷5號"],
+      [154,"高屏小區","民權","1990-01","高雄市那瑪夏區瑪雅里5鄰平和巷123號"],
+      [155,"高屏小區","寶來祈禱所","2023-05","高雄市六龜區寶來里中正路128之15號"],
+      [156,"高屏小區","屏東","1931-12","屏東縣屏東市中山路42號"],
+      [157,"高屏小區","烏龍","1964-07","屏東縣新園鄉興龍村臥龍路72號"],
+      [158,"高屏小區","潮州","1981-07","屏東縣潮州鎮朝昇路138號"],
+      [159,"高屏小區","古樓","1963-01","屏東縣來義鄉古樓村新隆路225號"],
+      [160,"高屏小區","枋寮祈禱所","2009-01","屏東縣枋寮鄉枋寮村中山路289號"],
+      [161,"高屏小區","竹坑祈禱所","1961-12","屏東縣獅子鄉竹坑村竹坑路39號"],
+      [162,"宜蘭小區","宜蘭","1995-07","宜蘭縣宜蘭市宜興路三段119號"],
+      [163,"宜蘭小區","羅東","1931-02","宜蘭縣羅東鎮南門路71號"],
+      [164,"宜蘭小區","順安","2020-11","宜蘭縣冬山鄉永興路一段318號"],
+      [165,"宜蘭小區","松羅祈禱所","2022-04","宜蘭縣大同鄉松羅南巷77號"],
+      [166,"宜蘭小區","南澳","1952-08","宜蘭縣南澳鄉中正路22巷21號"],
+      [167,"宜蘭小區","碧候","1953-11","宜蘭縣南澳鄉碧候村碧候路自治巷38號"],
+      [168,"宜蘭小區","金岳","1983-10","宜蘭縣南澳鄉金岳村金岳路59之2號"],
+      [169,"宜蘭小區","武塔","1956-12","宜蘭縣南澳鄉武塔村新溪路29之1號"],
+      [170,"宜蘭小區","金洋祈禱所","1954-10","宜蘭縣南澳鄉金洋村金洋路17號"],
+      [171,"宜蘭小區","克來寶","1951-12","花蓮縣秀林鄉和平村克來寶90號"],
+      [172,"花北小區","崇德","1947-01","花蓮縣秀林鄉崇德村143號"],
+      [173,"花北小區","富世","1945-12","花蓮縣秀林鄉富世村3鄰41號"],
+      [174,"花北小區","三棧","1946-06","花蓮縣秀林鄉景美村三棧80號"],
+      [175,"花北小區","加灣祈禱所","1980-09","花蓮縣秀林鄉景美村加灣路104之1號"],
+      [176,"花北小區","銅光","2002-01","花蓮縣秀林鄉銅門村7鄰15號"],
+      [177,"花北小區","銅門","1946-12","花蓮縣秀林鄉銅門村榕樹20號"],
+      [178,"花北小區","南華","1956-02","花蓮縣吉安鄉南華村山下五街16號"],
+      [179,"花中小區","平和","1952-12","花蓮縣壽豐鄉平和村平和一街117號"],
+      [180,"花中小區","月眉","1956-10","花蓮縣壽豐鄉月眉路三段33號"],
+      [181,"花中小區","豐坪","1978-10","花蓮縣壽豐鄉豐坪村豐坪路三段77號"],
+      [182,"花中小區","北埔","1996-06","花蓮縣新城鄉康樂村2鄰大漢街388號"],
+      [183,"花中小區","花蓮","1935-04","花蓮縣花蓮市延平街165號"],
+      [184,"花中小區","德安","1972-07","花蓮縣花蓮市德安五街11號"],
+      [185,"花中小區","鹽寮祈禱所","2010-08","花蓮縣壽豐鄉鹽寮村福德109號"],
+      [186,"花中小區","芳寮","1956-10","花蓮縣壽豐鄉水璉村芳寮21號"],
+      [187,"花中小區","磯崎","1957-09","花蓮縣豐濱鄉磯崎村1鄰高山16號"],
+      [188,"花中小區","新社","1956-10","花蓮縣豐濱鄉新社村3鄰復興15號"],
+      [189,"花南小區","西林","1946-05","花蓮縣萬榮鄉西林村8鄰124號"],
+      [190,"花南小區","紅葉","1947-01","花蓮縣萬榮鄉紅葉村3鄰54之2號"],
+      [191,"花南小區","南富","1959-12","花蓮縣光復鄉南富村建國路二段55號"],
+      [192,"花南小區","玉里","1946-05","花蓮縣玉里鎮仁愛路一段153號"],
+      [193,"花南小區","萬寧","1959-12","花蓮縣富里鄉萬寧村13鄰115號"],
+      [194,"花南小區","立山","1946-05","花蓮縣卓溪鄉立山村5鄰55號"],
+      [195,"花南小區","山里","1946-05","花蓮縣卓溪鄉立山村山里27號"],
+      [196,"長濱小區","靜浦","1959-12","花蓮縣豐濱鄉靜浦村2鄰95號"],
+      [197,"長濱小區","南溪","1959-12","臺東縣長濱鄉三間村南溪2之4號"],
+      [198,"長濱小區","大俱來","1952-12","臺東縣長濱鄉三間村13鄰50號"],
+      [199,"長濱小區","三間","1950-01","臺東縣長濱鄉三間村三間路37號"],
+      [200,"長濱小區","真柄","1958-04","臺東縣長濱鄉三間村3鄰真柄路1號"],
+      [201,"長濱小區","忠勇","1956-05","臺東縣長濱鄉忠勇村上田組路4號"],
+      [202,"長濱小區","田組","1956-10","臺東縣長濱鄉長濱村田組路37號"],
+      [203,"長濱小區","竹湖","1956-12","臺東縣長濱鄉竹湖村南竹湖路15之1號"],
+      [204,"成功小區","重安","1952-12","臺東縣成功鎮博愛里重安路50號"],
+      [205,"成功小區","忠孝","1950-01","臺東縣成功鎮忠孝里石傘路46號"],
+      [206,"成功小區","美山","1953-12","臺東縣成功鎮美山路54號"],
+      [207,"成功小區","三仙","1954-12","臺東縣成功鎮三仙里白蓮路140號"],
+      [208,"成功小區","高臺","1986-01","臺東縣成功鎮三仙里7鄰高臺路33號"],
+      [209,"成功小區","芝田","1952-12","臺東縣成功鎮三仙里芝田路65號"],
+      [210,"成功小區","忠智","1976-12","臺東縣成功鎮忠智里中山路82號"],
+      [211,"成功小區","成功","1947-01","臺東縣成功鎮三民里三民路99號"],
+      [212,"成功小區","八邊","1971-04","臺東縣成功鎮和平里跋邊路103號"],
+      [213,"成功小區","和平","1947-01","臺東縣成功鎮和平里跋邊路29號"],
+      [214,"成功小區","鹽濱","1972-12","臺東縣成功鎮和平里鹽濱路20號"],
+      [215,"成功小區","嘉平","1973-11","臺東縣成功鎮和平里和平路47號"],
+      [216,"成功小區","豐田","1949-02","臺東縣成功鎮信義里豐田路80號"],
+      [217,"成功小區","豐泉","1990-05","臺東縣成功鎮信義里都歷路291號"],
+      [218,"成功小區","小馬","1956-10","臺東縣成功鎮信義里小馬路10號"],
+      [219,"東河小區","美蘭","1957-04","臺東縣東河鄉北源村美蘭路79號"],
+      [220,"東河小區","隆昌","1947-01","臺東縣東河鄉隆昌村110號"],
+      [221,"東河小區","都蘭","1947-01","臺東縣東河鄉都蘭村367號(真耶穌教會都蘭教會)"],
+      [222,"東河小區","漁橋","1968-12","臺東縣東河鄉都蘭村五線路12鄰31號"],
+      [223,"臺東小區","金崙","1960-05","臺東縣太麻里鄉金崙村7鄰296號"],
+      [224,"臺東小區","良溪","1990-04","臺東縣太麻里鄉多良村20鄰大溪路433之3號"],
+      [225,"臺東小區","太麻里","1968-09","臺東縣太麻里鄉大王村民權路176號"],
+      [226,"臺東小區","華源","1955-12","臺東縣太麻里鄉華源村大坑53號"],
+      [227,"臺東小區","東光","2003-04","臺東縣臺東市山西路一段259號"],
+      [228,"臺東小區","大橋","1948-12","臺東縣臺東市志航路一段648巷15號"],
+      [229,"臺東小區","石川","1956-12","臺東縣臺東市吉林路一段265巷55號"],
+      [230,"臺東小區","美和","1946-01","臺東縣太麻里鄉美和村荒野路66之1號"],
+      [231,"臺東小區","建農祈禱所","2010-12","臺東縣臺東市建農里8鄰大學路一段413巷292號"],
+      [232,"鐵路小區","延平祈禱所","2003-06","臺東縣延平鄉桃源村2鄰昇平路39號"],
+      [233,"鐵路小區","瑞源","1952-12","臺東縣鹿野鄉瑞源村瑞景路二段213巷7號"],
+      [234,"鐵路小區","月美","1952-12","臺東縣關山鎮月眉里1鄰盛豐路10號"],
+      [235,"鐵路小區","德高","1960-05","臺東縣關山鎮德高里東庄路57號"],
+      [236,"鐵路小區","池上","1974-02","臺東縣池上鄉慶福路31號"],
+      [237,"鐵路小區","豐南","1954-12","花蓮縣富里鄉豐南村11鄰65號"],
+      [238,"臺東小區","漁人祈禱所","2002-05","臺東縣蘭嶼鄉漁人村28號"],
+      [239,"復興小區","八德","2011-01","桃園市八德區瑞發街107巷5弄2號"],
+      [240,"復興小區","崎頂","1985-01","桃園市大溪區員林路一段142巷82號"],
+      [241,"復興小區","大溪","1991-09","桃園市大溪區一心里民權東路185巷31號"],
+      [242,"復興小區","復興","1963-08","桃園市復興區澤仁里16鄰詩朗路105號"],
+      [243,"復興小區","霞雲祈禱所","1969-12","桃園市復興區霞雲里3鄰志繼31號"],
+      [244,"復興小區","義盛","1962-12","桃園市復興區義盛里9鄰義興15號"],
+      [245,"復興小區","卡普祈禱所","1983-10","桃園市復興區義盛里4鄰10號"],
+      [246,"復興小區","大灣","1962-12","桃園市復興區羅浮里8鄰高坡62號"],
+      [247,"復興小區","奎輝祈禱所","1980-10","桃園市復興區奎輝里3鄰6號"],
+      [248,"復興小區","雪霧鬧","1961-12","桃園市復興區高義里7鄰色霧鬧12之6號"],
+      [249,"復興小區","上巴陵","1964-09","桃園市復興區華陵里9鄰巴崚89之3號"],
+      [250,"復興小區","中巴陵","1973-03","桃園市復興區華陵里8鄰39之3號"],
+      [251,"復興小區","三光","1968-12","桃園市復興區三光里6鄰5之1號"],
+      [252,"復興小區","光華","1965-12","桃園市復興區哈嘎灣29之11號"],
+      [253,"竹苗小區","那羅","2009-01","新竹縣尖石鄉錦屏村那羅104號"],
+      [254,"竹苗小區","錦屏","1993-07","新竹縣尖石鄉錦屏村2鄰比麟45號"],
+      [255,"竹苗小區","尖石祈禱所","2018-01","新竹縣尖石鄉嘉樂村5鄰麥樹仁272號"],
+      [256,"竹苗小區","義興","1971-06","新竹縣尖石鄉義興村9鄰馬胎68號"],
+      [257,"竹苗小區","花園","1981-11","新竹縣五峰鄉花園村6鄰126之1號"],
+      [258,"竹苗小區","五峰","1955-12","新竹縣五峰鄉大隘村10鄰五峰191號"],
+      [259,"竹苗小區","桃山","1971-12","新竹縣五峰鄉桃山村1鄰6號"],
+      [260,"竹苗小區","清泉","1963-02","新竹縣五峰鄉桃山村14鄰清泉228之2號"],
+      [261,"竹苗小區","頭份","2004-03","苗栗縣頭份市民權里光華街48號"],
+      [262,"竹苗小區","東江","1955-12","苗栗縣南庄鄉南江村東江新邨25鄰50號"],
+      [263,"竹苗小區","東河祈禱所","1958-04","苗栗縣南庄鄉東河村東興新邨129之3號"],
+      [264,"中苗小區","永安","1963-02","苗栗縣泰安鄉象鼻村4鄰永安34號"],
+      [265,"中苗小區","大安祈禱所","1977-11","苗栗縣泰安鄉象鼻村大安38號"],
+      [266,"中苗小區","士林","1965-08","苗栗縣泰安鄉士林村4鄰15之2號"],
+      [267,"中苗小區","大興","2022-04","苗栗縣泰安鄉大興村6鄰南灣28號"],
+      [268,"中苗小區","達觀","1970-04","臺中市和平區達觀里東崎路一段香川巷5號"],
+      [269,"中苗小區","竹林祈禱所","2022-07","臺中市和平區達觀里東崎路一段竹林巷78號"],
+      [270,"中苗小區","雙崎","1959-10","臺中市和平區自由里東崎路二段62之1號"],
+      [271,"中苗小區","自由","1952-12","臺中市和平區自由里東崎路二段三叉巷6號"],
+      [272,"中苗小區","東勢","1978-07","臺中市東勢區泰昌里泰昌二街91號"],
+      [273,"中苗小區","南勢","1953-12","臺中市和平區南勢里東關路三段51之2號"],
+      [274,"中苗小區","裡冷","1953-12","臺中市和平區博愛里東關路一段裡冷巷15之2號"],
+      [275,"中苗小區","博愛","1951-06","臺中市和平區博愛里東關路一段松鶴3巷71號"],
+      [276,"中苗小區","環山","1965-09","臺中市和平區平等里中興路3段環山1巷47之1號"],
+      [277,"南投小區","翠巒","1967-12","南投縣仁愛鄉翠華村翠巒路54號"],
+      [278,"南投小區","力行","1956-12","南投縣仁愛鄉力行村新望洋130號"],
+      [279,"南投小區","紅香","1958-12","南投縣仁愛鄉發祥村仁盛路1號"],
+      [280,"南投小區","慈峰","1957-11","南投縣仁愛鄉發祥村慈峰巷21號"],
+      [281,"南投小區","親愛","1956-12","南投縣仁愛鄉親愛村親和巷17號"],
+      [282,"南投小區","春陽","1956-12","南投縣仁愛鄉春陽村源泉巷24號"],
+      [283,"南投小區","廬山","1954-12","南投縣仁愛鄉精英村富貴路53號"],
+      [284,"南投小區","精英","1953-11","南投縣仁愛鄉都達村法治巷19號"],
+      [285,"南投小區","新生","1956-10","南投縣仁愛鄉新生村山林巷眉原182號"],
+      [286,"南投小區","仁愛","1988-01","南投縣埔里鎮枇杷里青田街42號"],
+      [287,"南投小區","望美","1956-03","南投縣信義鄉望美村美信巷3之2號"],
+      [288,"臺東小區","綠島福音中心","2022-09","臺東縣綠島鄉中寮村中寮6號"],
+      [289,"永和小區","深坑福音中心","2026-06","新北市深坑區深坑街3巷14號"],
+      [290,"新竹小區","新豐福音中心","2026-07","新竹縣新豐鄉松林村道化街50號"],
+      [291,"高屏小區","茂林",null,"高雄市茂林區茂林里15之6號"],
+      [292,"成功小區","忠仁",null,"臺東縣成功鎮忠仁里麒麟路63號"],
+      [293,"東河小區","興昌",null,"臺東縣東河鄉興昌村12鄰111號"],
+      [294,"臺東小區","臺東",null,"臺東縣臺東市光明路31號"]
+    ];
+
+    function hashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h;
+    }
+
+    function makeColors(reg, h, isDarkFrame) {
+      const dh = (h % 11) - 5;
+      const dl = ((h >>> 4) % 7) - 3;
+      const hue = (reg.h + dh + 360) % 360;
+      const sat = reg.s;
+      const lig = Math.max(56, Math.min(72, reg.l + dl));
+      const deep = `hsl(${hue}, ${Math.min(62, sat + 10)}%, ${Math.max(24, lig - 32)}%)`;
+
+      return {
+        bg:      `hsl(${hue}, ${sat}%, ${lig}%)`,
+        light:   `hsl(${hue}, ${sat}%, ${Math.min(88, lig + 14)}%)`,
+        deep,
+        cream:   "#fcf8f0",
+        accent:  reg.accent,
+        accent2: reg.accent2,
+        ink:     isDarkFrame ? "#fffdf7" : deep
+      };
+    }
+
+    
+
+// Preserve the original 294 church entries, seven regional palettes, and pixel-tile designs.
+const ALL_BADGES=[];
+const BADGES_BY_ID=new Map();
+const REGION_BADGES={};
+Object.keys(REGIONS).forEach(k=>REGION_BADGES[k]=[]);
+for(const [numId,area,rawName,ym,address] of RAW_CHURCHES){
+  const region=AREA_TO_REGION[area] || 'north';
+  const reg=REGIONS[region];
+  const title=parseTitle(rawName);
+  const h=hashStr(`${area}-${rawName}`);
+  const cat=classifyName(title.line1);
+  const frame=(h>>>6)%4;
+  const params={cat,frame,corner:(h>>>3)%6,finger:(h>>>9)&0x3f};
+  const colors=makeColors(reg,h,frame===3);
+  const b={id:numId,area,rawName,ym,address,title,region,reg,params,colors,maxLen:Math.max(title.line1.length,title.line2.length),asset:null};
+  ALL_BADGES.push(b);
+  BADGES_BY_ID.set(numId,b);
+  REGION_BADGES[region].push(b);
+}
+const N=8, LSK_BEST='church-tile-puzzle-best-2026', LSK_FOUND='church-tile-puzzle-found-2026';
+const $=id=>document.getElementById(id);
+const boardEl=$('boardGrid'), trayEl=$('trayRow'), boardOuter=$('boardOuter'), overlay=$('overlay'), dialog=$('dialog');
+function safeGet(key){try{return localStorage.getItem(key)}catch(_){return null}}
+function safeSet(key,value){try{localStorage.setItem(key,value)}catch(_){}}
+let best=Number(safeGet(LSK_BEST)||0)||0;
+let discovered=new Set();
+try{const saved=JSON.parse(safeGet(LSK_FOUND)||'[]');if(Array.isArray(saved))for(const id of saved){if(BADGES_BY_ID.has(id))discovered.add(id)}}catch(_){}
+let board=Array(N*N).fill(null),pieces=[null,null,null],score=0,round=1,combo=0;
+let selected=null,drag=null,busy=false,finished=false,lastState=null;
+let toastTimer=0,modalMode='',albumRegion='ALL',albumPage=1;
+const REGION_KEYS=Object.keys(REGIONS);
+const REGION_QUEUES={};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+for(const k of REGION_KEYS)REGION_QUEUES[k]={list:shuffle(REGION_BADGES[k].map(b=>b.id)),pos:0};
+function nextChurch(region){
+  const q=REGION_QUEUES[region];
+  if(q.pos>=q.list.length){shuffle(q.list);q.pos=0;}
+  return q.list[q.pos++];
+}
+function svgUrl(b){
+  if(!b.asset){
+    const s=generateRichTileSvg(b.params,b.colors).replace('<svg class="tile-svg"','<svg xmlns="http://www.w3.org/2000/svg"');
+    b.asset='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(s);
+  }
+  return b.asset;
+}
+function safeText(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function tileHTML(id){
+  const b=BADGES_BY_ID.get(id);
+  if(!b)return '';
+  return `<div class="tile-face" style="--tb:${b.colors.bg};--td:${b.colors.deep};--ti:${b.colors.ink}"><img alt="" draggable="false" src="${svgUrl(b)}"><div class="tile-label len-${Math.min(5,b.title.line1.length)}"><span>${safeText(b.title.line1)}</span><span>${safeText(b.title.line2)}</span></div></div>`;
+}
+const SHAPES=[
+  {id:'one',cells:[[0,0]],weight:2},
+  {id:'two-h',cells:[[0,0],[1,0]],weight:4},
+  {id:'two-v',cells:[[0,0],[0,1]],weight:3},
+  {id:'three-h',cells:[[0,0],[1,0],[2,0]],weight:5},
+  {id:'three-v',cells:[[0,0],[0,1],[0,2]],weight:4},
+  {id:'corner-a',cells:[[0,0],[1,0],[0,1]],weight:5},
+  {id:'corner-b',cells:[[0,0],[1,0],[1,1]],weight:4},
+  {id:'corner-c',cells:[[0,0],[0,1],[1,1]],weight:4},
+  {id:'corner-d',cells:[[1,0],[0,1],[1,1]],weight:4},
+  {id:'square',cells:[[0,0],[1,0],[0,1],[1,1]],weight:6},
+  {id:'four-h',cells:[[0,0],[1,0],[2,0],[3,0]],weight:3},
+  {id:'four-v',cells:[[0,0],[0,1],[0,2],[0,3]],weight:3},
+  {id:'ell-a',cells:[[0,0],[0,1],[0,2],[1,2]],weight:4},
+  {id:'ell-b',cells:[[0,0],[1,0],[2,0],[0,1]],weight:4},
+  {id:'ell-c',cells:[[1,0],[1,1],[1,2],[0,2]],weight:4},
+  {id:'ell-d',cells:[[0,0],[1,0],[2,0],[2,1]],weight:4},
+  {id:'t-a',cells:[[0,0],[1,0],[2,0],[1,1]],weight:3},
+  {id:'t-b',cells:[[1,0],[0,1],[1,1],[1,2]],weight:3},
+  {id:'s-a',cells:[[1,0],[2,0],[0,1],[1,1]],weight:3},
+  {id:'s-b',cells:[[0,0],[0,1],[1,1],[1,2]],weight:3},
+  {id:'plus',cells:[[1,0],[0,1],[1,1],[2,1],[1,2]],weight:2},
+  {id:'five-h',cells:[[0,0],[1,0],[2,0],[3,0],[4,0]],weight:2},
+  {id:'five-v',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]],weight:2},
+  {id:'block5',cells:[[0,0],[1,0],[0,1],[1,1],[0,2]],weight:2},
+  {id:'stairs5',cells:[[0,0],[1,0],[1,1],[2,1],[2,2]],weight:2}
+].map(s=>({...s,w:1+Math.max(...s.cells.map(c=>c[0])),h:1+Math.max(...s.cells.map(c=>c[1]))}));
+function canPlace(shape,row,col){
+  return shape.cells.every(([x,y])=>{const r=row+y,c=col+x;return r>=0&&r<N&&c>=0&&c<N&&board[r*N+c]===null});
+}
+function anyFit(shape){for(let r=0;r<=N-shape.h;r++)for(let c=0;c<=N-shape.w;c++)if(canPlace(shape,r,c))return true;return false;}
+function pickWeighted(arr){const total=arr.reduce((sum,s)=>sum+s.weight,0);let n=Math.random()*total;for(const s of arr){n-=s.weight;if(n<=0)return s;}return arr[arr.length-1];}
+function createPiece(s){
+  const region=REGION_KEYS[Math.floor(Math.random()*REGION_KEYS.length)];
+  return {shape:s.id,cells:s.cells,w:s.w,h:s.h,region,ids:s.cells.map(()=>nextChurch(region))};
+}
+function generatePieces(first=false){
+  const chosen=[];
+  for(let i=0;i<3;i++){
+    let options=SHAPES.filter(s=>anyFit(s)&&((round<3&&s.cells.length<=4)||round>=3));
+    if(!options.length)options=SHAPES.filter(s=>anyFit(s));
+    if(!options.length){chosen.push(null);continue;}
+    let s;
+    if(first){const wish=['three-h','corner-a','square'][i];s=options.find(a=>a.id===wish)||pickWeighted(options);}
+    else s=pickWeighted(options);
+    chosen.push(createPiece(s));
+  }
+  pieces=chosen;
+  selected=null;
+  paintTray();
+  testGameover();
+}
+function paintBoard(){
+  const unit=Math.max(10,(boardEl.getBoundingClientRect().width-7*3-6)/N);
+  boardEl.style.setProperty('--board-unit',unit+'px');
+  boardEl.innerHTML=board.map((id,i)=>`<div class="board-cell${id!==null?' filled':''}" data-index="${i}" role="button" aria-label="第 ${Math.floor(i/N)+1} 行第 ${i%N+1} 列${id!==null?' '+safeText(BADGES_BY_ID.get(id).title.full):''}">${id===null?'':tileHTML(id)}</div>`).join('');
+  const nodes=boardEl.querySelectorAll('.tile-label');
+  nodes.forEach(node=>node.style.setProperty('--u',unit+'px'));
+}
+function shapeHTML(piece,unitPx){
+  const items=piece.cells.map(([x,y],i)=>`<div class="shape-cell" style="grid-column:${x+1};grid-row:${y+1}">${tileHTML(piece.ids[i])}</div>`).join('');
+  return `<div class="shape-grid" style="--cols:${piece.w};--rows:${piece.h};--unit:${unitPx}px">${items}</div>`;
+}
+function trayUnit(){return Math.max(13,Math.min(window.innerHeight<700?19:22,(trayEl.clientWidth/3-22)/5));}
+function paintTray(){
+  const unit=trayUnit();
+  trayEl.innerHTML=pieces.map((p,i)=>{
+    if(!p)return `<div class="piece-slot used" data-slot="${i}"><div class="piece-placeholder">✓</div><div class="piece-region">已放置</div></div>`;
+    const reg=REGIONS[p.region];
+    return `<div class="piece-slot${selected===i?' selected':''}" data-slot="${i}" role="button" aria-label="選擇${safeText(reg.name)}花磚"><div class="piece-region"><i class="swatch" style="--sw:hsl(${reg.h},${reg.s}%,${reg.l}%)"></i>${safeText(reg.name)}</div>${shapeHTML(p,unit)}</div>`;
+  }).join('');
+}
+function paintStats(){
+  $('scoreValue').textContent=String(score).padStart(4,'0');
+  $('bestValue').textContent=String(best).padStart(4,'0');
+  $('foundValue').textContent=discovered.size;
+  $('foundFill').style.width=(discovered.size/ALL_BADGES.length*100)+'%';
+  $('roundValue').textContent='第 '+String(round).padStart(2,'0')+' 輪';
+  $('comboValue').textContent=combo>0?`✦ COMBO × ${combo} ✦`:'✧ 和諧排列 ✧';
+  $('comboValue').classList.toggle('active',combo>0);
+  $('undoBtn').disabled=!lastState||busy||finished;
+}
+function persist(){safeSet(LSK_FOUND,JSON.stringify([...discovered]));safeSet(LSK_BEST,String(best));}
+function updateBest(){if(score>best){best=score;safeSet(LSK_BEST,String(best));}}
+function toast(text){const e=$('toast');e.textContent=text;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1450);}
+function snapshot(){return {board:board.slice(),pieces:pieces.map(p=>p?{...p,ids:p.ids.slice()}:null),score,round,combo,found:[...discovered]};}
+function restore(s){board=s.board.slice();pieces=s.pieces.map(p=>p?{...p,ids:p.ids.slice()}:null);score=s.score;round=s.round;combo=s.combo;discovered=new Set(s.found);selected=null;busy=false;finished=false;persist();paintBoard();paintTray();paintStats();}
+function resetGame(){
+  closeOverlay();cleanDrag();busy=false;finished=false;score=0;round=1;combo=0;selected=null;lastState=null;board.fill(null);
+  // A welcoming mosaic, with one horizontal row almost complete.
+  const positions=[48,49,50,51,52,9,10,18,28,29,35,42,61];
+  for(let j=0;j<positions.length;j++){
+    const region=REGION_KEYS[j%REGION_KEYS.length];const id=nextChurch(region);
+    board[positions[j]]=id;discovered.add(id);
+  }
+  persist();paintBoard();generatePieces(true);paintStats();
+  $('trayHint').textContent='拖曳放置 · 也能點選擺放';
+}
+function clearPreview(){boardEl.querySelectorAll('.preview-ok,.preview-bad').forEach(el=>el.classList.remove('preview-ok','preview-bad'));}
+function showPreview(index,row,col){
+  clearPreview();
+  const p=pieces[index];if(!p)return false;
+  const valid=canPlace(p,row,col);
+  for(const [x,y] of p.cells){const r=row+y,c=col+x;if(r<0||r>=N||c<0||c>=N)continue;const el=boardEl.children[r*N+c];if(el)el.classList.add(valid?'preview-ok':'preview-bad');}
+  return valid;
+}
+function checkComplete(){
+  const clear=new Set(),rows=[],cols=[];
+  for(let r=0;r<N;r++)if(board.slice(r*N,r*N+N).every(v=>v!==null)){rows.push(r);for(let c=0;c<N;c++)clear.add(r*N+c);}
+  for(let c=0;c<N;c++){let complete=true;for(let r=0;r<N;r++)if(board[r*N+c]===null){complete=false;break;}if(complete){cols.push(c);for(let r=0;r<N;r++)clear.add(r*N+c);}}
+  return {clear,rows,cols};
+}
+function popMessage(text){
+  const node=document.createElement('div');node.className='float-message';node.textContent=text;boardOuter.appendChild(node);setTimeout(()=>node.remove(),900);
+}
+function sparkle(count){
+  const layer=$('sparkLayer');const palettes=['#e6bd76','#77b3a7','#cb8176','#fff5cc','#829eca'];
+  for(let i=0;i<Math.min(30,count);i++){
+    const n=document.createElement('i');n.className='spark';n.style.setProperty('--sp',palettes[i%palettes.length]);
+    n.style.setProperty('--x',(30+Math.random()*40)+'%');n.style.setProperty('--y',(20+Math.random()*55)+'%');
+    n.style.setProperty('--vx',((Math.random()-.5)*190)+'px');n.style.setProperty('--vy',((Math.random()-.5)*170)+'px');
+    layer.appendChild(n);setTimeout(()=>n.remove(),700);
+  }
+}
+function finalizeMove(){
+  if(pieces.every(x=>!x)){round++;generatePieces(false);}
+  else testGameover();
+  busy=false;
+  if(!finished)paintStats();
+}
+function placePiece(index,row,col){
+  if(busy||finished||!pieces[index])return false;
+  const p=pieces[index];
+  if(!canPlace(p,row,col)){toast('這裡無法放入花磚');return false;}
+  lastState=snapshot();busy=true;selected=null;clearPreview();
+  p.cells.forEach(([x,y],i)=>{const id=p.ids[i];board[(row+y)*N+col+x]=id;discovered.add(id);});
+  score+=p.cells.length*10;updateBest();persist();pieces[index]=null;
+  paintBoard();paintTray();paintStats();
+  const lines=checkComplete();
+  if(lines.clear.size){
+    const lineCount=lines.rows.length+lines.cols.length;combo++;
+    const gain=lines.clear.size*12+lineCount*90*combo;
+    [...lines.clear].forEach(i=>boardEl.children[i]?.classList.add('clearing'));
+    popMessage(combo>1?`連擊 ×${combo} +${gain}`:`完美消除 +${gain}`);
+    sparkle(lines.clear.size+8);
+    setTimeout(()=>{
+      for(const i of lines.clear)board[i]=null;
+      score+=gain;updateBest();paintBoard();finalizeMove();
+    },310);
+  }else{combo=0;finalizeMove();}
+  $('trayHint').textContent='再接再厲，拼出完整的一行！';
+  return true;
+}
+function testGameover(){
+  if(finished)return;
+  if(pieces.some(p=>p&&anyFit(p)))return;
+  finished=true;selected=null;paintStats();
+  setTimeout(()=>{if(finished)openGameover();},400);
+}
+function undo(){if(!lastState||busy||finished)return;const old=lastState;lastState=null;restore(old);toast('已撤回上一步');}
+function openGameover(){
+  modalMode='over';
+  dialog.innerHTML=`<div class="gameover"><div class="gameover-icon">▦</div><h2>本局完成！</h2><p>花磚已經沒有空間，換一組再挑戰吧</p><div class="final-score"><div><span>本局得分</span><b>${score}</b></div><div><span>最高紀錄</span><b>${best}</b></div></div><button class="big-button" id="playAgain">再玩一局 ↻</button></div>`;
+  overlay.hidden=false;
+  $('playAgain').addEventListener('click',resetGame);
+}
+function closeOverlay(){overlay.hidden=true;modalMode='';}
+function openAlbum(){
+  cleanDrag();albumRegion='ALL';albumPage=1;modalMode='album';overlay.hidden=false;renderAlbum();
+}
+function regionButton(k,name){return `<button class="filter-chip${albumRegion===k?' on':''}" data-region="${k}">${safeText(name)}</button>`;}
+function renderAlbum(){
+  const catalog=albumRegion==='ALL'?ALL_BADGES:ALL_BADGES.filter(b=>b.region===albumRegion);
+  const visible=catalog.slice(0,albumPage*28);
+  dialog.innerHTML=`<div class="dialog-header"><div><div class="dialog-title">▦ 全臺教會花磚圖鑑</div><div class="dialog-sub">已探索 ${discovered.size} / ${ALL_BADGES.length} 枚獨特花磚</div></div><button class="close-btn" data-close aria-label="關閉">×</button></div><div class="dialog-body"><div class="filter-row">${regionButton('ALL','全部')}${REGION_KEYS.map(k=>regionButton(k,REGIONS[k].name)).join('')}</div><div class="album-grid">${visible.map(b=>`<button class="album-item${discovered.has(b.id)?' found':''}" data-detail="${b.id}">${tileHTML(b.id)}<span class="album-item-name">${safeText(b.title.full)}</span></button>`).join('')}</div>${catalog.length>visible.length?`<button class="album-more" data-more>顯示更多（${visible.length} / ${catalog.length}）</button>`:''}</div>`;
+}
+function renderDetail(id){
+  const b=BADGES_BY_ID.get(id);if(!b)return;
+  modalMode='detail';overlay.hidden=false;
+  dialog.innerHTML=`<div class="dialog-header"><div><div class="dialog-title">${safeText(b.title.full)}</div><div class="dialog-sub">NO. ${String(id).padStart(3,'0')} · ${safeText(b.reg.area)} · ${safeText(b.reg.name)}</div></div><button class="close-btn" data-back aria-label="返回圖鑑">×</button></div><div class="dialog-body detail"><div class="detail-large">${tileHTML(id)}</div><div class="detail-meta"><div><strong>小區</strong>${safeText(b.area)}</div><div><strong>設立年月</strong>${safeText(b.ym||'未記載')}</div><div><strong>地址</strong>${safeText(b.address||'—')}</div><div><strong>狀態</strong>${discovered.has(id)?'✦ 已探索':'尚未探索'}</div></div></div><div class="dialog-footer"><button class="big-button" data-back>返回圖鑑</button></div>`;
+}
+overlay.addEventListener('click',e=>{if(e.target===overlay&&modalMode!=='over')closeOverlay();});
+dialog.addEventListener('click',e=>{
+  const close=e.target.closest('[data-close]');if(close){closeOverlay();return;}
+  const back=e.target.closest('[data-back]');if(back){modalMode='album';renderAlbum();return;}
+  const reg=e.target.closest('[data-region]');if(reg){albumRegion=reg.dataset.region;albumPage=1;renderAlbum();return;}
+  const detail=e.target.closest('[data-detail]');if(detail){renderDetail(Number(detail.dataset.detail));return;}
+  const more=e.target.closest('[data-more]');if(more){albumPage++;renderAlbum();return;}
+});
+$('restartBtn').addEventListener('click',resetGame);
+$('undoBtn').addEventListener('click',undo);
+$('albumBtn').addEventListener('click',openAlbum);
+boardEl.addEventListener('click',e=>{
+  if(busy||finished)return;
+  const cell=e.target.closest('[data-index]');if(!cell)return;
+  const i=Number(cell.dataset.index);
+  if(selected!==null&&pieces[selected])placePiece(selected,Math.floor(i/N),i%N);
+  else if(board[i]!==null){const b=BADGES_BY_ID.get(board[i]);toast(`${b.title.full}・${b.area}`);}
+});
+boardEl.addEventListener('pointermove',e=>{
+  if(selected===null||drag||busy||finished||e.pointerType==='touch')return;
+  const i=pointerToCell(e.clientX,e.clientY);if(i)showPreview(selected,i.row,i.col);
+});
+boardEl.addEventListener('pointerleave',()=>{if(!drag)clearPreview();});
+function pointerToCell(x,y){
+  const r=boardEl.getBoundingClientRect();
+  if(x<r.left||x>r.right||y<r.top||y>r.bottom)return null;
+  const col=Math.min(N-1,Math.max(0,Math.floor((x-r.left)/r.width*N)));
+  const row=Math.min(N-1,Math.max(0,Math.floor((y-r.top)/r.height*N)));
+  return {row,col};
+}
+function dragLayout(e){
+  const p=pieces[drag.slot];if(!p)return null;
+  const r=boardEl.getBoundingClientRect();
+  const step=r.width/N,unit=(r.width-(N-1)*3)/N;
+  const width=p.w*unit+(p.w-1)*3,height=p.h*unit+(p.h-1)*3;
+  const lift=Math.min(72,Math.max(43,window.innerHeight*.095));
+  const left=e.clientX-width/2,top=e.clientY-height/2-lift;
+  return {left,top,unit,width,height,row:Math.round((top-r.top)/step),col:Math.round((left-r.left)/step)};
+}
+function startGhost(e){
+  if(!drag||drag.ghost)return;
+  const p=pieces[drag.slot];if(!p)return;
+  const d=document.createElement('div');d.className='drag-ghost';d.innerHTML=shapeHTML(p,dragLayout(e).unit);
+  document.body.appendChild(d);drag.ghost=d;
+}
+function updateDrag(e){
+  if(!drag)return;
+  if(!drag.ghost){if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<9)return;drag.moved=true;startGhost(e);}
+  const pos=dragLayout(e);if(!pos)return;
+  drag.ghost.style.left=pos.left+'px';drag.ghost.style.top=pos.top+'px';
+  const valid=showPreview(drag.slot,pos.row,pos.col);drag.ghost.classList.toggle('bad',!valid);
+  drag.target={row:pos.row,col:pos.col,valid};
+}
+function cleanDrag(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;clearPreview();}
+trayEl.addEventListener('pointerdown',e=>{
+  if(busy||finished||overlay.hidden===false)return;
+  const slot=e.target.closest('[data-slot]');if(!slot)return;
+  const i=Number(slot.dataset.slot);if(!pieces[i])return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();
+  try{trayEl.setPointerCapture(e.pointerId);}catch(_){}
+  drag={pointerId:e.pointerId,slot:i,startX:e.clientX,startY:e.clientY,moved:false,ghost:null,target:null};
+});
+trayEl.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.pointerId)updateDrag(e);});
+trayEl.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.pointerId)return;
+  const was=drag;updateDrag(e);
+  if(was.moved){
+    if(was.target&&was.target.valid)placePiece(was.slot,was.target.row,was.target.col);
+    else toast('移到棋盤空白位置放下');
+  }else{
+    selected=selected===was.slot?null:was.slot;
+    paintTray();
+    if(selected!==null)toast('請點選棋盤的位置，或拖曳放入');
+  }
+  cleanDrag();
+});
+trayEl.addEventListener('pointercancel',cleanDrag);
+window.addEventListener('blur',cleanDrag);
+window.addEventListener('resize',()=>{cleanDrag();paintBoard();paintTray();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden&&modalMode!=='over')closeOverlay();if((e.key==='z'||e.key==='Z')&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo();}});
+resetGame();
+</script>
+</body>
+</html>
